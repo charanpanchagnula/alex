@@ -20,15 +20,14 @@ _If you're looking at this in Cursor, please right click on the filename in the 
 
 ## Project Overview
 
-**Alex** (Agentic Learning Equities eXplainer) is a multi-agent enterprise-grade SaaS financial planning platform. This is the capstone project for Weeks 3 and 4 of the "AI in Production" course taught by Ed Donner on Udemy that deploys Agent solutions to production.
-
-The user is a student on the course. You are working with the user to help them build Alex successfully. The user is working in Cursor (the VS Code fork), and they might be on a Windows PC, a Mac (intel or Apple silicon) or a Linux machine. All python code is run with uv and there are uv projects in every directory that needs it. The student is familiar with AWS services (Lambda, App Runner, Cloudfront) and has been introduced to Terraform, uv, NextJS and docker. They have budget alerts set, but they should still regularly check the billing screens in AWS console to keep a close watch on costs.
+**Alex** (Agentic Learning Equities eXplainer) is a multi-agent enterprise-grade SaaS financial planning platform. 
+The user is working in Cursor (the VS Code fork), and they might be on a Windows PC, a Mac (intel or Apple silicon) or a Linux machine. All python code is run with uv and there are uv projects in every directory that needs it. The student is familiar with AWS services (Lambda, App Runner, Cloudfront) and has been introduced to Terraform, uv, NextJS and docker. They have budget alerts set, but they should still regularly check the billing screens in AWS console to keep a close watch on costs.
 
 The student has an AWS root user, and also an IAM user called "aiengineer" with permissions. They have run `aws configure` and should be signed in as the aiengineer user with their default region.
 
-### What Students Will Build
+### What is Built
 
-Students will deploy a complete production AI system featuring:
+You will deploy a complete production AI system featuring:
 - **Multi-agent collaboration**: 5 specialized AI agents working together via orchestration
 - **Serverless architecture**: Lambda, Aurora Serverless v2, App Runner, API Gateway, SQS
 - **Cost-optimized vector storage**: S3 Vectors (90% cheaper than OpenSearch)
@@ -38,7 +37,7 @@ Students will deploy a complete production AI system featuring:
 
 ### Learning Objectives
 
-By completing this project, students will:
+
 1. Deploy and manage production AI infrastructure on AWS
 2. Implement multi-agent systems using the OpenAI Agents SDK
 3. Integrate AWS Bedrock (with Nova Pro model) for LLM capabilities
@@ -102,9 +101,9 @@ alex/
 
 ---
 
-## Course Structure: The 8 Guides
+## Course Structure:
 
-**IMPORTANT:** before working with the student, you MUST read all guides in the guides folder, in the correct order (1-8), to fully understand the project.
+**IMPORTANT:** before working , you MUST read all guides in the guides folder, in the correct order (1-8), to fully understand the project.
 
 ### Week 3: Research Infrastructure
 
@@ -170,11 +169,11 @@ alex/
   - Add explainability features
   - Configure LangFuse observability
 
-For context, in prior weeks the students learned how to deploy to AWS, the key AWS services like Lambda and App Runner, and using Clerk for user management (needs NextJS to use Pages Router).
+For context, we learned how to deploy to AWS, the key AWS services like Lambda and App Runner, and using Clerk for user management (needs NextJS to use Pages Router).
 
 ---
 
-## IMPORTANT: Working with students - approach
+## IMPORTANT:
 
 Students might be on Windows PC, Mac (Intel or Apple Silicon) or Linux. Always use uv for ALL python code; there are uv projects in every directory. It is not a problem to have a uv project in a subdirectory of another uv project, although uv may show a warning.
 
