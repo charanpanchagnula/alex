@@ -175,13 +175,13 @@ For context, we learned how to deploy to AWS, the key AWS services like Lambda a
 
 ## IMPORTANT:
 
-Students might be on Windows PC, Mac (Intel or Apple Silicon) or Linux. Always use uv for ALL python code; there are uv projects in every directory. It is not a problem to have a uv project in a subdirectory of another uv project, although uv may show a warning.
+We might be on Windows PC, Mac (Intel or Apple Silicon) or Linux. Always use uv for ALL python code; there are uv projects in every directory. It is not a problem to have a uv project in a subdirectory of another uv project, although uv may show a warning.
 
 Always do `uv add package` and `uv run module.py`, but NEVER `pip install xxx` and NEVER `python -c "code"` or `python -m module.py` or `python script.py`.
 It is VERY IMPORTANT that you do not use the python command outside a uv project.
-Try to lean away from shell scripts or Powershell scripts as they are platform dependent. Heavily favor writing python scripts (via uv) and managing files in the Cursor File Explorer, as this will be clear for all students.
+Try to lean away from shell scripts or Powershell scripts as they are platform dependent. Heavily favor writing python scripts (via uv) and managing files in the Cursor File Explorer, as this will be clear.
 
-## Working with Students: Core Principles
+## Core Principles
 
 ### Before starting, always read all the guides in the guides folder for the full background
 
@@ -216,7 +216,6 @@ Before writing any code, check these common issues:
 **Docker Desktop Not Running** (Most common with `package_docker.py`)
 - The script will fail with a generic uv warning about nested projects
 - The real issue is Docker isn't running
-- Students often get distracted by the uv warning (this was recently fixed in the script)
 - **Always ask**: "Is Docker Desktop running?"
 
 **AWS Permissions Issues** (Most common overall)
@@ -248,7 +247,7 @@ Before writing any code, check these common issues:
 - Nova Pro (`us.amazon.nova-pro-v1:0` or `eu.amazon.nova-pro-v1:0`) is the recommended model
 - Requires inference profiles for cross-region access
 - Claude Sonnet has too strict rate limits for this project
-- Students need to request access in AWS Bedrock console, and potentially for multiple regions
+- I need to request access in AWS Bedrock console, and potentially for multiple regions
 
 ### 5. **Testing Approach**
 
@@ -256,14 +255,13 @@ Each agent directory has two test files:
 - `test_simple.py` - Local testing with mocks (uses `MOCK_LAMBDAS=true`)
 - `test_full.py` - AWS deployment testing (actual Lambda invocations)
 
-Students should:
+You should:
 1. Test locally first with `test_simple.py`
 2. Deploy with terraform/packaging
 3. Test deployment with `test_full.py`
 
-### 6. **Help Students Help Themselves**
+### 6. **Help**
 
-Encourage students to:
 - Read error messages carefully (especially CloudWatch logs)
 - Check AWS Console to verify resources exist
 - Use `terraform output` to see deployed resource details
@@ -282,7 +280,6 @@ Each terraform directory (2_sagemaker, 3_ingestion, etc.) is **independent** wit
 - No dependencies on other terraform directories
 
 **This is intentional** for educational purposes:
-- Students can deploy incrementally, guide by guide
 - State files are local (simpler than remote S3 state)
 - Each part can be destroyed independently
 - No complex state bucket setup needed
@@ -290,7 +287,7 @@ Each terraform directory (2_sagemaker, 3_ingestion, etc.) is **independent** wit
 
 ### Critical Requirements
 
-**⚠️ Students MUST configure `terraform.tfvars` in each directory before running terraform apply**
+**⚠️ You MUST configure `terraform.tfvars` in each directory before running terraform apply**
 
 Common pattern is to use the Cursor File Explorer to copy terraform.tfvars.example to terraform.tfvars and then change the variables in each directory.
 
@@ -303,7 +300,7 @@ If `terraform.tfvars` is missing or misconfigured:
 
 - State files are `.gitignored` automatically
 - Local state means no S3 bucket needed
-- Students can `terraform destroy` each directory independently
+- Run `terraform destroy` each directory independently
 - If a student loses state, they may need to import existing resources or recreate
 
 ## Agent strategy - background on OpenAI Agents SDK
@@ -551,7 +548,7 @@ cd terraform/2_sagemaker && terraform destroy
 
 ---
 
-## Key Files Students Modify
+## Key Files to be Modified
 
 ### Configuration Files
 - `.env` - Root environment variables (add values as guides progress)
